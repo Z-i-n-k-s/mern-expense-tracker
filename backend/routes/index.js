@@ -16,6 +16,10 @@ const updateProfile = require('../controller/User/updateProfile')
 const userForgotPass = require('../controller/User/userForgotPass')
 const userResetPass = require('../controller/User/userResetPass')
 const verifyResetToken = require('../controller/User/verifyResetToken')
+const createWalletController = require('../controller/Walets/createWalletController')
+const deleteWalletController = require('../controller/Walets/deleteWalletController')
+const editWalletController = require('../controller/Walets/editWalletController')
+const getWalletsByUserController = require('../controller/Walets/getWalletsByUserController')
 
 
 router.post("/signup",userSignUpController)
@@ -40,6 +44,10 @@ router.post("/update-user",authToken,updateUser)
 router.post("/update-profile",authToken,updateProfile)
 router.post("/delete-user",authToken,userDeleteController)
 
-
+// Wallet Routes
+router.post("/create-wallet", authToken, createWalletController);        
+router.post("/delete-wallet", authToken, deleteWalletController);       
+router.post("/edit-wallet", authToken, editWalletController);           
+router.post("/get-wallets", authToken, getWalletsByUserController);   
 
 module.exports = router

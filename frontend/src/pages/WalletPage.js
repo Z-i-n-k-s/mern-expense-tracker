@@ -1,8 +1,11 @@
 import React from 'react'
+import WalletCards from '../components/WalletCards'
 
 const WalletPage = () => {
   return (
-    <div>WalletPage</div>
+    <>
+    <WalletCards/>
+    </>
   )
 }
 

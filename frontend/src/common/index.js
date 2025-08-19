@@ -35,10 +35,6 @@ const SummaryApi = {
     url: `${backendDomin}/api/all-user`,
     method: "get",
   },
-  userSearch: {
-    url: `${backendDomin}/api/user-search`,
-    method: "post",
-  },
   updateUser: {
     url: `${backendDomin}/api/update-user`,
     method: "post",
@@ -49,6 +45,22 @@ const SummaryApi = {
   },
   deleteUser: {
     url: `${backendDomin}/api/delete-user`,
+    method: "post",
+  },
+  createWallet: {
+    url: `${backendDomin}/api/create-wallet`,
+    method: "post",
+  },
+  editWallet: {
+    url: `${backendDomin}/api/edit-wallet`,
+    method: "post",
+  },
+  deleteWallet: {
+    url: `${backendDomin}/api/delete-wallet`,
+    method: "post",
+  },
+  getWallets: {
+    url: `${backendDomin}/api/get-wallets`,
     method: "post",
   },
 };
