@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+
 import App from "../App";
 import ForgotPassword from "../pages/ForgotPassword";
 import Home from "../pages/Home";
@@ -6,21 +6,24 @@ import Login from "../pages/Login";
 import SignUP from "../pages/SignUP";
 import Adminpanel from "../pages/Adminpanel";
 import AllUsers from "../pages/AllUsers";
+import WalletPage from "../pages/WalletPage";
 import ProtectedRoute from "./ProtectedRoute";
 import { useSelector } from "react-redux";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 
 // Redirect component for root path
 const RootRedirect = () => {
   const user = useSelector((state) => state?.user?.user);
   return <Navigate to={user ? "/home" : "/login"} replace />;
 };
+
+// Guest route wrapper
 const GuestRoute = ({ children }) => {
   const user = useSelector((state) => state?.user?.user);
-  // If user is logged in, redirect to home
   if (user) {
+    // Redirect logged-in users to home
     return <Navigate to="/home" replace />;
   }
-  // Otherwise, render the page
   return children;
 };
 
@@ -34,6 +37,7 @@ const router = createBrowserRouter([
       { path: "forgot-password", element: <GuestRoute><ForgotPassword /></GuestRoute> },
       { path: "sign-up", element: <GuestRoute><SignUP /></GuestRoute> },
       { path: "home", element: <ProtectedRoute><Home /></ProtectedRoute> },
+      { path: "wallets", element: <ProtectedRoute><WalletPage /></ProtectedRoute> },
       {
         path: "admin-panel",
         element: <ProtectedRoute><Adminpanel /></ProtectedRoute>,
