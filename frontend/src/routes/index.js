@@ -1,6 +1,6 @@
-
 import App from "../App";
 import ForgotPassword from "../pages/ForgotPassword";
+import ResetPassword from "../pages/ResetPassword"; // import
 import Home from "../pages/Home";
 import Login from "../pages/Login";
 import SignUP from "../pages/SignUP";
@@ -35,6 +35,7 @@ const router = createBrowserRouter([
       { path: "/", element: <RootRedirect /> },
       { path: "login", element: <GuestRoute><Login /></GuestRoute> },
       { path: "forgot-password", element: <GuestRoute><ForgotPassword /></GuestRoute> },
+      { path: "reset-password/:token", element: <GuestRoute><ResetPassword /></GuestRoute> }, 
       { path: "sign-up", element: <GuestRoute><SignUP /></GuestRoute> },
       { path: "home", element: <ProtectedRoute><Home /></ProtectedRoute> },
       { path: "wallets", element: <ProtectedRoute><WalletPage /></ProtectedRoute> },
