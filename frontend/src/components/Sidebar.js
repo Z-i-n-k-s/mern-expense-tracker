@@ -22,7 +22,7 @@ const menuItems = [
   { name: "Wallets", path: "/wallets", icon: <Wallet size={20} /> },
   {
     name: "Expense & Income",
-    path: "/transactions",
+    path: "/income-expence",
     icon: <ArrowLeftRight size={20} />,
   },
   { name: "Reports", path: "/reports", icon: <BarChart3 size={20} /> },
@@ -98,7 +98,7 @@ const Sidebar = () => {
               </div>
             )}
             {!isOpen && (
-              <span className="absolute left-14 z-50 hidden group-hover:flex whitespace-nowrap bg-gray-800 text-white text-xs px-2 py-1 rounded-md shadow-lg">
+              <span className="absolute left-14 z-40 hidden group-hover:flex whitespace-nowrap bg-gray-800 text-white text-xs px-2 py-1 rounded-md shadow-lg">
                 {item.name}
               </span>
             )}

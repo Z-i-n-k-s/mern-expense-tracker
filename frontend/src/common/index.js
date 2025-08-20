@@ -63,6 +63,18 @@ const SummaryApi = {
     url: `${backendDomin}/api/get-wallets`,
     method: "post",
   },
+  createCategory: {
+    url: `${backendDomin}/api/create-category`,
+    method: "post",
+  },
+  deleteCategory: {
+    url: `${backendDomin}/api/delete-category`,
+    method: "post",
+  },
+  getCategories: {
+    url: `${backendDomin}/api/get-categories`,
+    method: "post",
+  },
 };
 
 export default SummaryApi;

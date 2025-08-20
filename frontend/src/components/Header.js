@@ -33,7 +33,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="h-16 bg-white border-b border-slate-200 backdrop-blur-sm bg-white/95 sticky top-0 z-40">
+      <header className="h-16 bg-white border-b border-slate-200 backdrop-blur-sm bg-white/95 sticky top-0 z-20">
         <div className="h-full container mx-auto flex items-center px-4 lg:px-6 justify-between max-w-7xl">
           {/* Logo Section */}
           <div className="flex items-center">
@@ -105,7 +105,7 @@ const Header = () => {
                         onClick={() => setMenuDisplay(false)}
                       ></div>
 
-                      <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                      <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 z-40 overflow-hidden">
                         {/* User Info Header */}
                         <div className="p-4 border-b border-slate-100 bg-slate-50">
                           <div className="flex items-center gap-3">
