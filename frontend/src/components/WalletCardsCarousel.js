@@ -198,25 +198,7 @@ const WalletCardsCarousel = ({
             <p className="text-gray-600 mb-6 leading-relaxed">
               Create your first wallet to start tracking your finances
             </p>
-            <button
-              onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors duration-200"
-            >
-              <svg
-                className="w-4 h-4 mr-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                />
-              </svg>
-              Create Wallet
-            </button>
+            
           </div>
         </div>
       ) : (

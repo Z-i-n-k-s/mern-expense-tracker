@@ -17,7 +17,7 @@ const WalletCards = () => {
 
   const [showAddModal, setShowAddModal] = useState(false);
   const [editWallet, setEditWallet] = useState(null);
-  const [deleteWallet, setDeleteWallet] = useState(null);
+  const [walletToDelete, setWalletToDelete] = useState(null); // ✅ renamed to avoid conflict
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const dispatch = useDispatch();
@@ -27,11 +27,9 @@ const WalletCards = () => {
   const WALLETS_PER_VIEW = 3;
   const totalPages = Math.ceil(wallets.length / WALLETS_PER_VIEW);
 
-  // Function to determine if a color is light or dark
+  // Check if background color is light or dark
   const isLightColor = (color) => {
-    // Convert hex to RGB
     let r, g, b;
-
     if (color.startsWith("#")) {
       const hex = color.slice(1);
       if (hex.length === 3) {
@@ -49,7 +47,6 @@ const WalletCards = () => {
       g = parseInt(matches[1]);
       b = parseInt(matches[2]);
     } else {
-      // For named colors, use a canvas to get RGB values
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = color;
@@ -57,54 +54,39 @@ const WalletCards = () => {
       if (computedColor.startsWith("#")) {
         return isLightColor(computedColor);
       }
-      // Default to dark if we can't determine
       return false;
     }
 
-    // Calculate relative luminance using the formula from WCAG
     const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-
-    // Return true if the color is light (luminance > 0.5)
     return luminance > 0.5;
   };
 
-  // Function to get appropriate text color based on background
   const getTextColor = (backgroundColor) => {
-    if (!backgroundColor) return "text-black/80"; // Default
-
-    const isLight = isLightColor(backgroundColor);
-    return isLight ? "text-black/80" : "text-white/90";
+    if (!backgroundColor) return "text-black/80";
+    return isLightColor(backgroundColor) ? "text-black/80" : "text-white/90";
   };
 
-  // Function to get appropriate badge color based on background
   const getBadgeColor = (backgroundColor) => {
-    if (!backgroundColor) return "bg-black/20 text-black"; // Default
-
-    const isLight = isLightColor(backgroundColor);
-    return isLight ? "bg-black/20 text-black" : "bg-white/20 text-white";
+    if (!backgroundColor) return "bg-black/20 text-black";
+    return isLightColor(backgroundColor)
+      ? "bg-black/20 text-black"
+      : "bg-white/20 text-white";
   };
 
-  // Carousel navigation functions
+  // Carousel navigation
   const nextSlide = () => {
-    if (currentIndex < totalPages - 1) {
-      setCurrentIndex(currentIndex + 1);
-    }
+    if (currentIndex < totalPages - 1) setCurrentIndex(currentIndex + 1);
   };
 
   const prevSlide = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
-    }
+    if (currentIndex > 0) setCurrentIndex(currentIndex - 1);
   };
 
-  const goToSlide = (index) => {
-    setCurrentIndex(index);
-  };
+  const goToSlide = (index) => setCurrentIndex(index);
 
-  // Touch/swipe handlers
+  // Swipe support
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
-
   const minSwipeDistance = 50;
 
   const onTouchStart = (e) => {
@@ -112,37 +94,33 @@ const WalletCards = () => {
     setTouchStart(e.targetTouches[0].clientX);
   };
 
-  const onTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
+  const onTouchMove = (e) => setTouchEnd(e.targetTouches[0].clientX);
 
   const onTouchEnd = () => {
     if (!touchStart || !touchEnd) return;
     const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe) {
-      nextSlide();
-    } else if (isRightSwipe) {
-      prevSlide();
-    }
+    if (distance > minSwipeDistance) nextSlide();
+    if (distance < -minSwipeDistance) prevSlide();
   };
 
+  // Add wallet
   const handleAddWallet = (walletData) => {
     dispatch(addWallet(walletData));
     setShowAddModal(false);
   };
 
+  // Update wallet
   const handleUpdateWallet = (walletData) => {
     dispatch(updateWallet(walletData));
     setEditWallet(null);
   };
 
+  // Delete wallet
   const handleDeleteWallet = (walletId) => {
-    dispatch(deleteWallet(walletId));
-    setDeleteWallet(null);
-    // Adjust current index if necessary
+    dispatch(deleteWallet(walletId)); // ✅ dispatch Redux action
+    setWalletToDelete(null); // ✅ close modal
+
+    // Adjust carousel index if last wallet in view
     const newWalletCount = wallets.length - 1;
     const newTotalPages = Math.ceil(newWalletCount / WALLETS_PER_VIEW);
     if (currentIndex >= newTotalPages && newTotalPages > 0) {
@@ -150,18 +128,15 @@ const WalletCards = () => {
     }
   };
 
-  const formatBalance = (balance) => {
-    return new Intl.NumberFormat("en-US", {
+  const formatBalance = (balance) =>
+    new Intl.NumberFormat("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(balance);
-  };
-
-
 
   return (
     <div className="p-4 md:p-8">
-      {/* Wallet Cards Carousel */}
+      {/* Wallet Carousel */}
       <WalletCardsCarousel
         wallets={wallets}
         WALLETS_PER_VIEW={WALLETS_PER_VIEW}
@@ -176,13 +151,13 @@ const WalletCards = () => {
         goToSlide={goToSlide}
         setShowAddModal={setShowAddModal}
         setEditWallet={setEditWallet}
-        setDeleteWallet={setDeleteWallet}
+        setDeleteWallet={setWalletToDelete} // ✅ pass updated setter
         getTextColor={getTextColor}
         getBadgeColor={getBadgeColor}
         formatBalance={formatBalance}
       />
 
-      {/* Modals */}
+      {/* Add Wallet Modal */}
       {showAddModal && (
         <AddNewWallet
           onAdd={handleAddWallet}
@@ -190,6 +165,7 @@ const WalletCards = () => {
         />
       )}
 
+      {/* Edit Wallet Modal */}
       {editWallet && (
         <EditWallet
           wallet={editWallet}
@@ -198,10 +174,11 @@ const WalletCards = () => {
         />
       )}
 
-      {deleteWallet && (
+      {/* Delete Wallet Modal */}
+      {walletToDelete && (
         <DeleteWallet
-          wallet={deleteWallet}
-          onClose={() => setDeleteWallet(null)}
+          wallet={walletToDelete}
+          onClose={() => setWalletToDelete(null)}
           onDelete={handleDeleteWallet}
         />
       )}

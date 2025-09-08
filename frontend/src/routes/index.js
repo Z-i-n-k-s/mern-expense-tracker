@@ -11,6 +11,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import { useSelector } from "react-redux";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import IncomeAndExpence from "../pages/IncomeAndExpence";
+import Reports from "../pages/Reports";
 
 // Redirect component for root path
 const RootRedirect = () => {
@@ -41,6 +42,7 @@ const router = createBrowserRouter([
       { path: "home", element: <ProtectedRoute><Home /></ProtectedRoute> },
       { path: "wallets", element: <ProtectedRoute><WalletPage /></ProtectedRoute> },
       { path: "income-expence", element: <ProtectedRoute><IncomeAndExpence /></ProtectedRoute> },
+      { path: "reports", element: <ProtectedRoute><Reports /></ProtectedRoute> },
       {
         path: "admin-panel",
         element: <ProtectedRoute><Adminpanel /></ProtectedRoute>,

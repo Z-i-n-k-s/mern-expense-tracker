@@ -23,6 +23,10 @@ const getWalletsByUserController = require('../controller/Walets/getWalletsByUse
 const createCategoryController = require('../controller/Categories/createCategoryController')
 const deleteCategoryController = require('../controller/Categories/deleteCategoryController')
 const getCategoriesByUserController = require('../controller/Categories/getCategoriesByUserController')
+const createTransactionController = require('../controller/Transactions/createTransactionController')
+const getTransactionsByUserController = require('../controller/Transactions/getTransactionsByUserController')
+const getTransactionsByUserAndWalletController = require('../controller/Transactions/getTransactionsByUserAndWalletController')
+const getTransactionsByUserAndCategoryController = require('../controller/Transactions/getTransactionsByUserAndCategoryController')
 
 
 router.post("/signup",userSignUpController)
@@ -57,5 +61,13 @@ router.post("/get-wallets", authToken, getWalletsByUserController);
 router.post("/create-category", authToken, createCategoryController);
 router.post("/delete-category", authToken, deleteCategoryController);
 router.post("/get-categories", authToken, getCategoriesByUserController);
+
+// Transactions Routes
+router.post("/create-transaction", authToken, createTransactionController);
+router.post("/get-transactions-by-user", authToken, getTransactionsByUserController);
+router.post("/get-transactions-by-wallet", authToken, getTransactionsByUserAndWalletController);
+router.post("/get-transactions-by-category", authToken, getTransactionsByUserAndCategoryController);
+
+
 
 module.exports = router

@@ -75,6 +75,25 @@ const SummaryApi = {
     url: `${backendDomin}/api/get-categories`,
     method: "post",
   },
+  
+  // Transactions
+  createTransaction: {
+    url: `${backendDomin}/api/create-transaction`,
+    method: "post"
+  },
+  getTransactionsByUser: {
+    url: `${backendDomin}/api/get-transactions-by-user`,
+    method: "post"
+  },
+  getTransactionsByWallet: {
+    url: `${backendDomin}/api/get-transactions-by-wallet`,
+    method: "post"
+  },
+  getTransactionsByCategory: {
+    url: `${backendDomin}/api/get-transactions-by-category`,
+    method: "post"
+  },
+
 };
 
 export default SummaryApi;

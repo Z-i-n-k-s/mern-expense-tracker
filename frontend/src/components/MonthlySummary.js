@@ -205,12 +205,7 @@ const MonthlySummary = ({ walletDetails, formatCurrency, formatDate }) => {
         </div>
       </div>
 
-      {/* Recent Transactions Component */}
-      <RecentTransactions 
-        transactions={walletDetails.recentTransactions}
-        formatCurrency={formatCurrency}
-        formatDate={formatDate}
-      />
+     
     </div>
   );
 };

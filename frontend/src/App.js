@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setUserDetails } from "./store/userSlice";
 import { setWallets } from "./store/walletSlice"; // ✅ import wallet action
 import Sidebar from "./components/Sidebar";
+import Logo from "./components/Logo";
 
 function App() {
   const dispatch = useDispatch();
@@ -60,7 +61,7 @@ function App() {
   const isAdminPanel = location.pathname.startsWith("/admin-panel");
 
   return (
-    <Context.Provider value={{ fetchUserDetails }}>
+    <Context.Provider value={{ fetchUserDetails , fetchWallets}}>
       <ToastContainer />
       <div className="flex">
         {/* Sidebar only when logged in and not admin-panel route */}
@@ -72,8 +73,18 @@ function App() {
           <main className="min-h-[calc(100vh-120px)] p-4">
             <Outlet />
           </main>
-          {/* Footer only if not in admin-panel route */}
-          {!isAdminPanel && <Footer />}
+
+          {/* Footer Rendering */}
+          {!isAdminPanel &&
+            (user ? (
+              <Footer />
+            ) : (
+              <footer className="bg-slate-200">
+                <div className="flex justify-center">
+                  <Logo w={270} h={60} />
+                </div>
+              </footer>
+            ))}
         </div>
       </div>
     </Context.Provider>
